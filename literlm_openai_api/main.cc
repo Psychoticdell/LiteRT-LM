@@ -230,7 +230,6 @@ class ApiServer {
       if (message_or.ok()) {
           const auto& json_message = std::get<lm::JsonMessage>(*message_or);
           if (json_message.is_null()) {
-              // is_null() 表示串流結束
               stream_finished = true;
           } else {
               if (json_message.contains("content") && 
